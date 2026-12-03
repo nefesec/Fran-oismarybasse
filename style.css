@@ -52,7 +52,6 @@ h2 { font-weight: 600; font-size: clamp(2.5rem, 5vw, 4.25rem); line-height: 0.95
 .top a:hover { color: var(--cuir-clair); text-decoration: underline; }
 
 /* Boutons */
-.actions { display: flex; flex-wrap: wrap; gap: 0.9rem; }
 .button {
   display: inline-block; padding: 0.8rem 1.4rem;
   border: 2px solid; border-radius: 3px;
@@ -60,8 +59,6 @@ h2 { font-weight: 600; font-size: clamp(2.5rem, 5vw, 4.25rem); line-height: 0.95
 }
 .button-leather { background: var(--cuir); border-color: var(--cuir); color: var(--brun); }
 .button-leather:hover { background: var(--cuir-clair); border-color: var(--cuir-clair); }
-.button-line { border-color: var(--cuir); color: var(--cuir-clair); }
-.button-line:hover { background: var(--cuir); color: var(--brun); }
 .button-dark { background: var(--brun); border-color: var(--brun); color: var(--blanc); }
 .button-dark:hover { background: var(--cuir-fonce); border-color: var(--cuir-fonce); }
 
@@ -74,7 +71,6 @@ h2 { font-weight: 600; font-size: clamp(2.5rem, 5vw, 4.25rem); line-height: 0.95
 }
 .hero-text { position: relative; z-index: 1; padding: 2rem 0; }
 .hero h1 { font-weight: 500; font-size: clamp(5rem, 13vw, 12rem); line-height: 0.78; letter-spacing: -0.02em; color: var(--blanc); }
-.hero-role { max-width: 26rem; margin: 3.25rem 0 2rem; font-size: 1.25rem; line-height: 1.5; color: var(--cuir-clair); }
 .hero-photo { position: absolute; top: 0; right: 0; width: auto; height: 100%; aspect-ratio: 1; }
 
 /* Parcours */
