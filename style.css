@@ -47,9 +47,15 @@ h2 { font-weight: 600; font-size: clamp(2.5rem, 5vw, 4.25rem); line-height: 0.95
   padding: 0.9rem var(--marge); font-size: 1rem;
   background: var(--noir); color: var(--blanc);
 }
-.top a { text-decoration: none; }
+.top a { text-decoration: none; text-underline-offset: 0.35em; text-decoration-thickness: 2px; }
 .top nav { display: flex; gap: clamp(1rem, 2.5vw, 2.25rem); }
-.top a:hover { color: var(--cuir-clair); text-decoration: underline; }
+/* La section où l'on se trouve (menu.js) */
+.top a[aria-current="true"] { color: var(--cuir); text-decoration: underline; }
+/* Le survol seulement à la souris : sur téléphone, il restait collé au dernier lien touché */
+@media (hover: hover) {
+  .top a:hover { color: var(--cuir-clair); text-decoration: underline; }
+}
+.top a:active { color: var(--cuir-clair); }
 
 /* Boutons */
 .button {
@@ -104,6 +110,37 @@ h2 { font-weight: 600; font-size: clamp(2.5rem, 5vw, 4.25rem); line-height: 0.95
 .dates:not(:empty) + .dates-vide { display: none; }
 .dates-vide { padding: 1.25rem 1.5rem; background: var(--cuir-clair); }
 .dates-vide a { font-weight: 600; }
+/* L'agenda : prochain concert, puis le calendrier mois par mois */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.agenda-prochain { display: grid; gap: 0.15rem; padding: 1.25rem 1.5rem; background: var(--cuir); }
+.agenda-prochain span:first-child { font-size: 0.95rem; color: var(--brun); }
+.agenda-prochain strong { font: 600 1.9rem/1.1 var(--titre); }
+.agenda { margin-top: 1.5rem; }
+.agenda-tete { display: flex; align-items: center; gap: 0.6rem; }
+.agenda-mois { flex: 1; font: 600 1.9rem/1.1 var(--titre); }
+.agenda-fleche, .agenda-annee { height: 2.75rem; border: 2px solid var(--brun); border-radius: 0; background: var(--blanc); color: var(--brun); font: 600 1rem var(--texte); cursor: pointer; }
+.agenda-fleche { width: 2.75rem; font-size: 1.5rem; line-height: 1; }
+.agenda-annee { padding: 0 0.5rem; }
+@media (hover: hover) { .agenda-fleche:hover, .agenda-annee:hover { background: var(--cuir-clair); } }
+.agenda-grille { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: 1rem; border-top: 3px solid var(--cuir); text-align: center; }
+.agenda-jsem { padding: 0.6rem 0 0.3rem; font-size: 0.85rem; font-weight: 600; color: var(--cuir-fonce); text-decoration: none; }
+.jour { position: relative; display: grid; place-items: center; aspect-ratio: 1; max-height: 3.4rem; width: 100%; font-variant-numeric: tabular-nums; }
+.jour-concert { background: var(--cuir); font-weight: 600; }
+.jour-ajd { outline: 2px solid var(--brun); outline-offset: -5px; }
+/* La case du 2 novembre 2008 : un bouton qui ne ressemble pas à un bouton, avec un point minuscule */
+.jour-secret { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.jour-secret::after { content: ""; position: absolute; bottom: 18%; left: 50%; width: 3px; height: 3px; margin-left: -1.5px; border-radius: 50%; background: var(--cuir-fonce); }
+.agenda .dates { margin-top: 1rem; }
+.agenda-rien { margin-top: 1rem; color: var(--cuir-fonce); }
+.souvenir { width: min(100%, 21rem); margin: 1.5rem auto 0.5rem; padding: 0.7rem 0.7rem 0.4rem; background: var(--blanc); border: 1px solid var(--cuir-clair); box-shadow: 6px 6px 0 var(--cuir); transform: rotate(-2deg); }
+.souvenir img { width: 100%; }
+.souvenir figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-top: 0.4rem; font: 600 1.3rem/1.2 var(--titre); }
+.souvenir-fermer { padding: 0.5rem 0; border: 0; background: none; color: var(--cuir-fonce); font: 400 0.95rem var(--texte); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+@media (prefers-reduced-motion: no-preference) {
+  .souvenir { animation: souvenir 0.7s ease-out; }
+  @keyframes souvenir { from { opacity: 0; transform: rotate(-7deg) translateY(0.75rem); } }
+}
+
 .regulars div { padding: 1rem 0; border-top: 3px solid var(--cuir); }
 .regulars dt { font: 600 1.6rem/1.15 var(--titre); }
 .regulars dd { max-width: 36rem; margin-top: 0.3rem; }
@@ -224,11 +261,12 @@ figcaption .lineup { margin-top: 0.5rem; }
   .lessons-panel, .contact-panel { width: 100%; padding: 2.5rem var(--marge) 3.5rem; }
 }
 
-/* Sur téléphone, les sept liens se rangent en grille : « Accueil » s'aligne avec les autres */
+/* Sur téléphone, les sept liens tiennent sur deux lignes centrées, avec de grandes zones à toucher */
 @media (max-width: 640px) {
   html { scroll-padding-top: 5.4rem; }
-  .top { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; align-content: center; gap: 0.4rem 0.75rem; height: 5.4rem; padding: 0 var(--marge); font-size: clamp(0.875rem, 4vw, 1rem); }
+  .top { flex-wrap: wrap; justify-content: center; align-content: center; gap: 0 1.1rem; height: 5.4rem; padding: 0 var(--marge); font-size: clamp(0.875rem, 4vw, 1rem); }
   .top nav { display: contents; }
+  .top a { padding: 0.5rem 0.15rem; }
   .hero { min-height: calc(100svh - 5.4rem); }
 }
 
