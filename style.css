@@ -84,13 +84,40 @@ h2 { font-weight: 600; font-size: clamp(2.5rem, 5vw, 4.25rem); line-height: 0.95
 .about-text { align-self: center; max-width: 42rem; padding: clamp(3.5rem, 7vw, 7rem) var(--marge); }
 .about-text h2 { margin-bottom: 2rem; }
 .about-text p + p { margin-top: 1rem; }
-.about-photo { width: 100%; height: 100%; object-fit: cover; }
+.about-lead { font-size: 1.3rem; line-height: 1.5; }
+/* Le texte est long : la photo reste à l'écran pendant qu'on le lit */
+.about-photo { position: sticky; top: 3.3rem; align-self: start; width: 100%; height: calc(100svh - 3.3rem); object-fit: cover; }
 
-/* Concerts */
-.gigs { padding: clamp(4rem, 8vw, 8rem) var(--marge); background: var(--blanc); }
-.gigs-head { max-width: 44rem; }
-.gigs-head p { margin-top: 1.25rem; font-size: 1.25rem; }
-.gigs-head .gigs-note { margin-top: 0.75rem; font-size: 1rem; color: var(--cuir-fonce); }
+/* Concerts : les prochaines dates et les rendez-vous réguliers */
+.gigs {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 6rem);
+  padding: clamp(4rem, 8vw, 8rem) var(--marge); background: var(--blanc);
+}
+.gigs h3 { margin: 2.75rem 0 1rem; font-weight: 600; font-size: 1.9rem; line-height: 1.1; }
+.dates { list-style: none; }
+.dates li { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 1.25rem; align-items: baseline; padding: 1rem 0; border-top: 3px solid var(--cuir); }
+.dates time { font: 600 2.6rem/1 var(--titre); }
+.dates time span { display: block; font: 400 1rem/1.4 var(--texte); color: var(--cuir-fonce); }
+.date-band { font-weight: 600; }
+/* Le message « bientôt » disparaît tout seul dès qu'une date est ajoutée */
+.dates:empty { display: none; }
+.dates:not(:empty) + .dates-vide { display: none; }
+.dates-vide { padding: 1.25rem 1.5rem; background: var(--cuir-clair); }
+.dates-vide a { font-weight: 600; }
+.regulars div { padding: 1rem 0; border-top: 3px solid var(--cuir); }
+.regulars dt { font: 600 1.6rem/1.15 var(--titre); }
+.regulars dd { max-width: 36rem; margin-top: 0.3rem; }
+.gigs-more { margin-top: 2.5rem; padding-top: 1.75rem; border-top: 3px solid var(--cuir); }
+.gigs-more a { color: var(--cuir-fonce); font-weight: 600; }
+.gigs-photos { display: grid; gap: 1.25rem; align-content: center; }
+.gigs-photos img { width: 100%; }
+.gigs-photos p { grid-column: 1 / -1; font-size: 0.95rem; color: var(--cuir-fonce); }
+
+/* Vidéos */
+.videos { padding: clamp(4rem, 8vw, 8rem) var(--marge); background: var(--blanc); }
+.videos-head { max-width: 44rem; }
+.videos-head p { margin-top: 1.25rem; font-size: 1.25rem; }
+.videos-head .videos-note { margin-top: 0.75rem; font-size: 1rem; color: var(--cuir-fonce); }
 
 /* Un groupe : le texte à gauche reste visible pendant qu'on fait défiler ses vidéos */
 .band {
@@ -126,12 +153,6 @@ h2 { font-weight: 600; font-size: clamp(2.5rem, 5vw, 4.25rem); line-height: 0.95
 figcaption { margin-top: 0.9rem; }
 figcaption > p { font-size: 1rem; color: var(--cuir-fonce); }
 figcaption .lineup { margin-top: 0.5rem; }
-
-.gigs-more { margin-top: clamp(3rem, 5vw, 4.5rem); padding-top: 1.75rem; border-top: 3px solid var(--cuir); }
-.gigs-more a { color: var(--cuir-fonce); font-weight: 600; }
-.gigs-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 2.5rem; }
-.gigs-photos img { width: 100%; }
-.gigs-photos p { grid-column: 1 / -1; font-size: 0.95rem; color: var(--cuir-fonce); }
 
 /* Cours et contact : photo en fond, texte sur panneau opaque */
 .lessons, .contact {
@@ -186,13 +207,15 @@ figcaption .lineup { margin-top: 0.5rem; }
 }
 
 @media (max-width: 1060px) {
-  .hero { display: block; min-height: 0; padding-left: 0; }
-  .hero-text { padding: 2.5rem var(--marge) 1rem; }
+  /* L'accueil remplit l'écran : le nom au milieu du noir, la photo en bas */
+  .hero { flex-direction: column; align-items: stretch; min-height: calc(100svh - 3.3rem); padding-left: 0; }
+  .hero-text { flex: 1; display: flex; align-items: center; padding: 2.5rem var(--marge); }
   .hero-photo { position: static; width: 100%; height: auto; }
   .about, .gigs { min-height: 0; }
-  .about, .band { grid-template-columns: minmax(0, 1fr); }
+  .about, .gigs, .band { grid-template-columns: minmax(0, 1fr); }
   .band-text { position: static; }
-  .about-photo { height: auto; order: -1; }
+  .about-photo { position: static; height: auto; order: -1; }
+  .gigs-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   /* La photo reste entière au-dessus du panneau */
   .lessons, .contact { align-items: flex-end; min-height: 0; padding: 0; background-position: center top; }
@@ -201,11 +224,18 @@ figcaption .lineup { margin-top: 0.5rem; }
   .lessons-panel, .contact-panel { width: 100%; padding: 2.5rem var(--marge) 3.5rem; }
 }
 
-@media (max-width: 560px) {
+/* Sur téléphone, les sept liens se rangent en grille : « Accueil » s'aligne avec les autres */
+@media (max-width: 640px) {
   html { scroll-padding-top: 5.4rem; }
-  .top { flex-wrap: wrap; }
-  .top nav { width: 100%; justify-content: space-between; gap: 0.25rem; font-size: clamp(0.875rem, 4vw, 1rem); }
+  .top { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; align-content: center; gap: 0.4rem 0.75rem; height: 5.4rem; padding: 0 var(--marge); font-size: clamp(0.875rem, 4vw, 1rem); }
+  .top nav { display: contents; }
+  .hero { min-height: calc(100svh - 5.4rem); }
+}
+
+@media (max-width: 560px) {
   .workshop { min-height: calc(100svh - 5.4rem); }
+  .dates li { grid-template-columns: 4.5rem minmax(0, 1fr); gap: 1rem; }
+  .dates time { font-size: 2.1rem; }
   .workshop-facts { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
   .lessons-panel dl div { grid-template-columns: 1fr; gap: 0; }
   .video-title { font-size: 1.7rem; }
