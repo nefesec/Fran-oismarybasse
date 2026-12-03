@@ -1,0 +1,187 @@
+@font-face { font-family: "Grenze"; font-weight: 500; font-display: swap; src: url("polices/grenze-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Grenze"; font-weight: 600; font-display: swap; src: url("polices/grenze-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 400; font-display: swap; src: url("polices/schibsted-grotesk-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 400; font-style: italic; font-display: swap; src: url("polices/schibsted-grotesk-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 600; font-display: swap; src: url("polices/schibsted-grotesk-latin-600-normal.woff2") format("woff2"); }
+
+/* Couleurs pleines uniquement : ni transparence, ni halo, ni ombre, ni dégradé. */
+:root {
+  --noir: #000000;          /* le fond de la photo d'accueil */
+  --brun: #24160d;          /* texte et boutons foncés */
+  --cuir: #c79a68;          /* aplat principal */
+  --cuir-clair: #dfc09a;    /* texte sur noir, survols */
+  --cuir-fonce: #7a4f2a;    /* liens et traits sur blanc */
+  --blanc: #ffffff;
+
+  --titre: "Grenze", Georgia, serif;
+  --texte: "Schibsted Grotesk", "Segoe UI", Arial, sans-serif;
+  --marge: clamp(1.25rem, 5vw, 5rem);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 3.3rem; }
+
+body {
+  margin: 0;
+  background: var(--noir);
+  color: var(--brun);
+  font: 400 1.125rem/1.6 var(--texte);
+}
+
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, ul, dl, dd, figure { margin: 0; padding: 0; }
+a { color: inherit; text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+h1, h2, h3 { font-family: var(--titre); text-wrap: balance; }
+h2 { font-weight: 600; font-size: clamp(2.5rem, 5vw, 4.25rem); line-height: 0.95; letter-spacing: -0.01em; }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 3; padding: 0.5rem 1rem; background: var(--blanc); }
+
+/* En-tête */
+.top {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+  padding: 0.9rem var(--marge); font-size: 1rem;
+  background: var(--noir); color: var(--blanc);
+}
+.top a { text-decoration: none; }
+.top nav { display: flex; gap: clamp(1rem, 2.5vw, 2.25rem); }
+.top a:hover { color: var(--cuir-clair); text-decoration: underline; }
+
+/* Boutons */
+.actions { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+.button {
+  display: inline-block; padding: 0.8rem 1.4rem;
+  border: 2px solid; border-radius: 3px;
+  font-weight: 600; line-height: 1.3; text-decoration: none;
+}
+.button-leather { background: var(--cuir); border-color: var(--cuir); color: var(--brun); }
+.button-leather:hover { background: var(--cuir-clair); border-color: var(--cuir-clair); }
+.button-line { border-color: var(--cuir); color: var(--cuir-clair); }
+.button-line:hover { background: var(--cuir); color: var(--brun); }
+.button-dark { background: var(--brun); border-color: var(--brun); color: var(--blanc); }
+.button-dark:hover { background: var(--cuir-fonce); border-color: var(--cuir-fonce); }
+
+/* Accueil : le noir de la page prolonge celui de la photo */
+.hero {
+  position: relative; display: flex; align-items: center;
+  min-height: min(100svh - 3.3rem, 70vw);
+  padding-left: var(--marge);
+  background: var(--noir); color: var(--blanc);
+}
+.hero-text { position: relative; z-index: 1; padding: 2rem 0; }
+.hero h1 { font-weight: 500; font-size: clamp(5rem, 13vw, 12rem); line-height: 0.78; letter-spacing: -0.02em; color: var(--blanc); }
+.hero-role { max-width: 26rem; margin: 3.25rem 0 2rem; font-size: 1.25rem; line-height: 1.5; color: var(--cuir-clair); }
+.hero-photo { position: absolute; top: 0; right: 0; width: auto; height: 100%; aspect-ratio: 1; }
+
+/* Parcours */
+/* Chaque section remplit au moins l’écran */
+.about, .gigs, .lessons, .workshop, .contact { min-height: calc(100svh - 3.3rem); }
+
+.about {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  background: var(--cuir);
+}
+.about-text { align-self: center; max-width: 42rem; padding: clamp(3.5rem, 7vw, 7rem) var(--marge); }
+.about-text h2 { margin-bottom: 2rem; }
+.about-text p + p { margin-top: 1rem; }
+.about-photo { width: 100%; height: 100%; object-fit: cover; }
+
+/* Concerts */
+.gigs {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 6rem);
+  padding: clamp(4rem, 8vw, 8rem) var(--marge);
+  background: var(--blanc);
+}
+.bands { margin-top: 1rem; list-style: none; }
+.bands li { padding: 1.75rem 0; }
+.bands li + li { border-top: 3px solid var(--cuir); }
+.bands h3 { margin-bottom: 0.35rem; font-weight: 600; font-size: 1.9rem; line-height: 1.1; }
+.bands p, .gigs-more { max-width: 36rem; }
+.gigs-more { padding-top: 1.75rem; border-top: 3px solid var(--cuir); max-width: none; }
+.gigs-more a { color: var(--cuir-fonce); font-weight: 600; }
+.gigs-photos { display: grid; gap: 1.25rem; align-content: center; }
+.gigs-photos img { width: 100%; }
+.gigs-photos figcaption { margin-top: 0.6rem; font-size: 0.95rem; color: var(--cuir-fonce); }
+
+/* Cours et contact : photo en fond, texte sur panneau opaque */
+.lessons, .contact {
+  display: flex; align-items: center;
+  padding: clamp(3rem, 6vw, 6rem) var(--marge);
+  background-size: cover; background-repeat: no-repeat;
+}
+.lessons { justify-content: flex-end; background-color: var(--cuir); background-image: url("photos/tete-de-basse.jpg"); background-position: left top; background-size: auto 100%; }
+.lessons-panel, .contact-panel { width: min(100%, 35rem); padding: clamp(1.75rem, 4vw, 3.5rem); }
+.lessons-panel { background: var(--blanc); }
+.lessons-panel > p { margin-top: 1.25rem; }
+.lessons-panel dl { margin: 1.75rem 0 2rem; }
+.lessons-panel dl div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding: 0.7rem 0; border-top: 1px solid var(--cuir); }
+.lessons-panel dt { font-weight: 600; color: var(--cuir-fonce); }
+
+.contact { justify-content: flex-end; background-color: var(--noir); background-image: url("photos/basse-casquette.jpg"); background-position: left 30%; }
+.contact-panel { width: min(100%, 29rem); background: var(--cuir); }
+.contact-panel p { margin-top: 0.9rem; }
+.contact-phone { display: block; margin-top: 1.5rem; font: 600 clamp(2.5rem, 5vw, 3.4rem)/1 var(--titre); text-decoration: none; white-space: nowrap; }
+.contact-phone:hover { text-decoration: underline; text-decoration-thickness: 3px; }
+
+/* Atelier */
+.workshop { display: flex; flex-direction: column; background: var(--brun); color: var(--blanc); }
+.workshop-body { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(2.5rem, 5vw, 5rem) var(--marge); }
+.workshop-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 3rem; width: 100%; }
+.workshop-head h2 { font-size: clamp(2.5rem, 7.2vw, 9rem); }
+.workshop-time { font: 600 clamp(2.5rem, 7.2vw, 9rem)/0.95 var(--titre); color: var(--cuir); white-space: nowrap; }
+.workshop-intro { max-width: 34em; margin-top: 1.5rem; font-size: clamp(1.25rem, 1.6vw, 1.75rem); }
+.workshop-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; width: 100%; margin: clamp(2rem, 4vw, 3.5rem) 0; }
+.workshop-facts dt { margin-bottom: 0.4rem; font: 600 clamp(1.9rem, 2.3vw, 2.75rem)/1.1 var(--titre); color: var(--cuir-clair); }
+.workshop-facts dd { max-width: 18em; font-size: clamp(1.125rem, 1.3vw, 1.5rem); }
+.neck { display: block; flex: none; width: 100%; min-height: 7rem; aspect-ratio: 36 / 5; }
+.neck-wood { fill: var(--cuir); }
+.neck-frets { fill: none; stroke: var(--cuir-fonce); stroke-width: 5; }
+.neck-dots { fill: var(--brun); }
+.neck-nut, .neck-strings { fill: var(--blanc); }
+
+/* Mentions légales */
+.legal { min-height: calc(100svh - 3.3rem); padding: clamp(3rem, 6vw, 6rem) var(--marge); background: var(--blanc); }
+.legal > * { max-width: 44rem; }
+.legal h1 { font-weight: 600; font-size: clamp(2.5rem, 5vw, 4.25rem); line-height: 0.95; }
+.legal h2 { margin: 2.5rem 0 0.6rem; font-size: 1.9rem; line-height: 1.1; }
+.legal p + p { margin-top: 0.6rem; }
+.legal a { color: var(--cuir-fonce); font-weight: 600; }
+.todo { padding: 0.1rem 0.4rem; background: var(--cuir-clair); font-weight: 600; }
+
+/* Pied de page */
+.foot {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem;
+  padding: 2rem var(--marge);
+  background: var(--noir); color: var(--cuir-clair); font-size: 0.95rem;
+}
+
+@media (max-width: 1060px) {
+  .hero { display: block; min-height: 0; padding-left: 0; }
+  .hero-text { padding: 2.5rem var(--marge) 1rem; }
+  .hero-photo { position: static; width: 100%; height: auto; }
+  .about, .gigs { min-height: 0; grid-template-columns: minmax(0, 1fr); }
+  .about-photo { height: auto; order: -1; }
+
+  /* La photo reste entière au-dessus du panneau */
+  .lessons, .contact { align-items: flex-end; min-height: 0; padding: 0; background-position: center top; }
+  .lessons { padding-top: 88vw; background-size: 100% auto; }
+  .contact { padding-top: 66vw; background-size: 100% auto; }
+  .lessons-panel, .contact-panel { width: 100%; padding: 2.5rem var(--marge) 3.5rem; }
+}
+
+@media (max-width: 560px) {
+  html { scroll-padding-top: 5.4rem; }
+  .top { flex-wrap: wrap; }
+  .top nav { width: 100%; justify-content: space-between; gap: 0.25rem; font-size: clamp(0.875rem, 4vw, 1rem); }
+  .workshop { min-height: calc(100svh - 5.4rem); }
+  .workshop-facts { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .lessons-panel dl div { grid-template-columns: 1fr; gap: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
