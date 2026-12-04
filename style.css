@@ -16,6 +16,7 @@
   --titre: "Grenze", Georgia, serif;
   --texte: "Schibsted Grotesk", "Segoe UI", Arial, sans-serif;
   --marge: clamp(1.25rem, 5vw, 5rem);
+  --entete: 3.3rem;         /* hauteur de la barre de menu */
 }
 
 * { box-sizing: border-box; }
@@ -87,10 +88,10 @@ h2 { font-weight: 600; font-size: clamp(2.5rem, 5vw, 4.25rem); line-height: 0.95
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   background: var(--cuir);
 }
-.about-text { --bord: clamp(1.25rem, 5vw, 5rem); padding: 0 var(--bord); }
-.about-fond { width: calc(100% + 2 * var(--bord)); margin-left: calc(-1 * var(--bord)); object-position: 70% 50%; }
+.about-text { --bord: clamp(1.25rem, 5vw, 5rem); position: relative; display: flow-root; padding: 0 var(--bord); }
+.about-fond img { object-position: 58% 50%; }
 /* On voit d’abord la photo de la classe jazz, puis le texte monte par-dessus */
-.about-panel { position: relative; max-width: 42rem; margin: 55svh 0 var(--bord); padding: clamp(2rem, 4vw, 3.5rem); background: var(--cuir); }
+.about-panel { position: relative; max-width: 42rem; margin: 60svh 0 var(--bord); padding: clamp(2rem, 4vw, 3.5rem); background: var(--cuir); }
 .about-text h2 { margin-bottom: 2rem; }
 .about-text p + p { margin-top: 1rem; }
 .about-lead { font-size: 1.3rem; line-height: 1.5; }
@@ -154,14 +155,17 @@ h2 { font-weight: 600; font-size: clamp(2.5rem, 5vw, 4.25rem); line-height: 0.95
 .gigs-photos p { grid-column: 1 / -1; font-size: 0.95rem; color: var(--cuir-fonce); }
 
 /* Vidéos */
-/* Photo de fond qui reste en place pendant que le texte glisse par-dessus sur un panneau opaque.
-   Elle fait la hauteur de l'écran ; la marge négative laisse le contenu remonter sur elle. */
-.fond { position: sticky; top: 0; display: block; width: 100%; max-width: none; height: 100svh; margin-bottom: -100svh; object-fit: cover; }
-.videos { padding: 0 var(--marge); background: var(--blanc); }
+/* Photo de fond (Parcours et Vidéos), teintée brun et cuir pour se fondre dans la page.
+   La couche .fond couvre exactement sa section ; la photo y reste collée sous l'en-tête
+   et s'arrête avec la section, sans jamais déborder sur la suivante.
+   Le contenu, placé après, passe par-dessus sur des panneaux opaques. */
+.fond { position: absolute; inset: 0; }
+.fond img { position: sticky; top: var(--entete); width: 100%; max-width: none; height: calc(100svh - var(--entete)); object-fit: cover; }
+.videos { position: relative; display: flow-root; padding: 0 var(--marge); background: var(--brun); }
 .band:last-child { margin-bottom: clamp(4rem, 8vw, 8rem); }
-.videos-fond { width: calc(100% + 2 * var(--marge)); margin-left: calc(-1 * var(--marge)); }
+.videos-fond img { object-position: 30% 50%; }
 .videos-head, .band { position: relative; background: var(--blanc); }
-.videos-head { max-width: 50rem; margin-top: 55svh; padding: clamp(1.75rem, 4vw, 3.5rem); }
+.videos-head { max-width: 50rem; margin-top: 60svh; padding: clamp(1.75rem, 4vw, 3.5rem); }
 .videos-head p { margin-top: 1.25rem; font-size: 1.25rem; }
 .videos-head .videos-note { margin-top: 0.75rem; font-size: 1rem; color: var(--cuir-fonce); }
 
@@ -272,6 +276,7 @@ figcaption .lineup { margin-top: 0.5rem; }
 
 /* Sur téléphone, les sept liens tiennent sur deux lignes centrées, avec de grandes zones à toucher */
 @media (max-width: 640px) {
+  :root { --entete: 5.4rem; }
   html { scroll-padding-top: 5.4rem; }
   .top { flex-wrap: wrap; justify-content: center; align-content: center; gap: 0 1.1rem; height: 5.4rem; padding: 0 var(--marge); font-size: clamp(0.875rem, 4vw, 1rem); }
   .top nav { display: contents; }
