@@ -87,7 +87,10 @@ h2 { font-weight: 600; font-size: clamp(2.5rem, 5vw, 4.25rem); line-height: 0.95
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   background: var(--cuir);
 }
-.about-text { align-self: center; max-width: 42rem; padding: clamp(3.5rem, 7vw, 7rem) var(--marge); }
+.about-text { --bord: clamp(1.25rem, 5vw, 5rem); padding: 0 var(--bord); }
+.about-fond { width: calc(100% + 2 * var(--bord)); margin-left: calc(-1 * var(--bord)); object-position: 70% 50%; }
+/* On voit d’abord la photo de la classe jazz, puis le texte monte par-dessus */
+.about-panel { position: relative; max-width: 42rem; margin: 55svh 0 var(--bord); padding: clamp(2rem, 4vw, 3.5rem); background: var(--cuir); }
 .about-text h2 { margin-bottom: 2rem; }
 .about-text p + p { margin-top: 1rem; }
 .about-lead { font-size: 1.3rem; line-height: 1.5; }
@@ -151,15 +154,21 @@ h2 { font-weight: 600; font-size: clamp(2.5rem, 5vw, 4.25rem); line-height: 0.95
 .gigs-photos p { grid-column: 1 / -1; font-size: 0.95rem; color: var(--cuir-fonce); }
 
 /* Vidéos */
-.videos { padding: clamp(4rem, 8vw, 8rem) var(--marge); background: var(--blanc); }
-.videos-head { max-width: 44rem; }
+/* Photo de fond qui reste en place pendant que le texte glisse par-dessus sur un panneau opaque.
+   Elle fait la hauteur de l'écran ; la marge négative laisse le contenu remonter sur elle. */
+.fond { position: sticky; top: 0; display: block; width: 100%; max-width: none; height: 100svh; margin-bottom: -100svh; object-fit: cover; }
+.videos { padding: 0 var(--marge); background: var(--blanc); }
+.band:last-child { margin-bottom: clamp(4rem, 8vw, 8rem); }
+.videos-fond { width: calc(100% + 2 * var(--marge)); margin-left: calc(-1 * var(--marge)); }
+.videos-head, .band { position: relative; background: var(--blanc); }
+.videos-head { max-width: 50rem; margin-top: 55svh; padding: clamp(1.75rem, 4vw, 3.5rem); }
 .videos-head p { margin-top: 1.25rem; font-size: 1.25rem; }
 .videos-head .videos-note { margin-top: 0.75rem; font-size: 1rem; color: var(--cuir-fonce); }
 
 /* Un groupe : le texte à gauche reste visible pendant qu'on fait défiler ses vidéos */
 .band {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 2rem clamp(2.5rem, 5vw, 5rem);
-  margin-top: clamp(3rem, 5vw, 4.5rem); padding-top: clamp(1.75rem, 3vw, 2.5rem); border-top: 3px solid var(--cuir);
+  margin-top: clamp(3rem, 8vw, 8rem); padding: clamp(1.75rem, 3vw, 2.5rem) clamp(1.25rem, 3.5vw, 3.5rem) clamp(2rem, 4vw, 3.5rem); border-top: 3px solid var(--cuir);
 }
 .band-text { position: sticky; top: 5rem; align-self: start; }
 .band h3 { font-weight: 600; font-size: clamp(2rem, 3vw, 2.75rem); line-height: 1; }
