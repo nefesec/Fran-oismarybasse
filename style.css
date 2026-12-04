@@ -264,7 +264,9 @@ figcaption .lineup { margin-top: 0.5rem; }
   .about, .gigs { min-height: 0; }
   .about, .gigs, .band { grid-template-columns: minmax(0, 1fr); }
   .band-text { position: static; }
-  .about-photo { position: static; height: auto; order: -1; }
+  /* Le portrait passe après le texte : sinon trois photos se suivaient (accueil, portrait, classe jazz) */
+  .about-photo { position: static; height: auto; }
+  .about-panel { margin: 45svh 0 0; }
   .gigs-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   /* La photo reste entière au-dessus du panneau */
